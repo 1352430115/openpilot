@@ -81,13 +81,7 @@ def get_T_FOLLOW(personality=log.LongitudinalPersonality.standard):
   elif personality==log.LongitudinalPersonality.standard:
     return 1.75
   elif personality==log.LongitudinalPersonality.aggressive:
-    v_kph = v_ego * 3.6
-    if v_kph < 35:
-      return 0.45
-    elif v_kph < 100:
-      return 0.65
-    else:
-      return 1.05
+    return 0.55
   else:
     raise NotImplementedError("Longitudinal personality not supported")
 
