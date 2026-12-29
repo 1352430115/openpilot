@@ -28,7 +28,7 @@ from dragonpilot.selfdrive.controls.lib.lon_traffic_stop import TrafficStop, opv
 from openpilot.common.params import Params
 from openpilot.system.opview.common import ExpCommandReader  # opview 動態E2E模式-OSM判定
 
-J_CRUISE_VALS = [1.6, 1.2, 0.8, 0.6]
+J_CRUISE_VALS = [1.6, 0.4, 0.3, 0.2]
 J_CRUISE_BP = [0., 10.0, 25., 40.]
 A_CRUISE_MIN = -0.5
 A_FORCE_DECEL_MIN = -1.2  # unresponsive driver, soft disable
