@@ -90,7 +90,7 @@ class SelfdriveD:
     # dp - modelExt (RED) is published with valid left at new_message()'s default False; the original
     # dragonpilot RED feature ignored it here. Without this, selfdrived raises commIssue on every engage.
     ignore = self.sensor_packets + self.gps_packets + ['alertDebug', 'lateralManeuverPlan', 'modelExt', 'carStateExt', 'longitudinalPlanExt']
-    if SIMULATION:
+    if True:
       ignore += ['cabinCameraState', 'managerState', 'driverMonitoringState']
     if REPLAY:
       # no vipc in replay will make them ignored anyways
