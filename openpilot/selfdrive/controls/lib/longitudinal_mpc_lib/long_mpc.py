@@ -55,7 +55,7 @@ T_IDXS = np.array(T_IDXS_LST)
 FCW_IDXS = T_IDXS < 5.0
 T_DIFFS = np.diff(T_IDXS, prepend=[0.])
 COMFORT_BRAKE = 2.5
-STOP_DISTANCE = 6.0
+STOP_DISTANCE = 4.0
 MIN_X_LEAD_FACTOR = 0.5
 
 # model/radar fusion
@@ -77,11 +77,17 @@ def get_jerk_factor(personality=log.LongitudinalPersonality.standard):
 
 def get_T_FOLLOW(personality=log.LongitudinalPersonality.standard):
   if personality==log.LongitudinalPersonality.relaxed:
-    return 1.75  # dp - restored relaxed following distance (v1.0 weakened to 1.45)
+    return 2.35  # dp - restored relaxed following distance (v1.0 weakened to 1.45)
   elif personality==log.LongitudinalPersonality.standard:
-    return 1.45
+    return 1.75
   elif personality==log.LongitudinalPersonality.aggressive:
-    return 1.25
+    v_kph = v_ego * 3.6
+    if v_kph < 35:
+      return 0.45
+    elif v_kph < 100:
+      return 0.65
+    else:
+      return 1.05
   else:
     raise NotImplementedError("Longitudinal personality not supported")
 
